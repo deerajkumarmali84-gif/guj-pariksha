@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="gu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ગુજરાત પરીક્ષા તૈયારી</title>
+<meta name="description" content="Gujarati-language practice portal for Gujarat competitive exams. Choose Police Constable, PSI, GRD, ST bus conductor or ST bus driver, take a timed multiple-choice quiz and see the score at once. Has a PIN-protected admin panel to add, delete, export and import questions. Dark navy and gold look, like an online mock-test site.">
+<style>
+:root{--bg:#eef3fa;--pn:#fff;--tx:#10233d;--mu:#5b6b80;--ln:#c7d4e4;--gd:#a86f08;--op:#f1f5fb;--ok:#d6f3e5;--no:#fde0e4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#071426;--pn:#10233d;--tx:#f4f7fb;--mu:#a9bad0;--ln:#294360;--gd:#f4c45e;--op:#142d4c;--ok:#103d34;--no:#451f2b}}
+:root[data-theme="dark"]{--bg:#071426;--pn:#10233d;--tx:#f4f7fb;--mu:#a9bad0;--ln:#294360;--gd:#f4c45e;--op:#142d4c;--ok:#103d34;--no:#451f2b}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,"Noto Sans Gujarati",Arial,sans-serif;line-height:1.6}
+main{max-width:980px;margin:auto;padding:18px 14px 50px}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:16px}.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#ffe39b,#d89b2b);color:#15243a;display:grid;place-items:center;font-size:24px;font-weight:900}
+h1{font-size:22px;margin:0}.mu{color:var(--mu);font-size:13px;margin:0}
+.hero{padding:24px;border-radius:20px;background:linear-gradient(110deg,#17385c,#0f2440);color:#f4f7fb}.hero h2{font-size:clamp(24px,5vw,36px);line-height:1.3;margin:0 0 8px}.hero p{margin:0;color:#c8d6e6;max-width:600px}
+.st{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.st span{padding:7px 12px;border-radius:10px;background:#ffffff18;font-size:13px}.st b{color:#f4c45e;margin-right:4px}
+h3{font-size:20px;margin:26px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.card{padding:18px;border-radius:16px;border:1px solid var(--ln);background:var(--pn);cursor:pointer;text-align:left;color:var(--tx);font:inherit}.card:hover,.card:focus-visible{border-color:var(--gd);outline:none}.card i{font-style:normal;font-size:26px;display:block}.card b{display:block;margin:8px 0 4px}
+.tag{display:inline-block;background:var(--op);border:1px solid var(--ln);border-radius:20px;padding:2px 9px;font-size:12px;margin:2px}
+.pn{background:var(--pn);border:1px solid var(--ln);border-radius:18px;padding:18px;margin-top:18px}.hd{display:none!important}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.b{font:inherit;border:1px solid var(--ln);background:var(--op);color:var(--tx);border-radius:10px;padding:9px 14px;cursor:pointer}.b:hover{border-color:var(--gd)}.b:disabled{opacity:.5;cursor:default}.b.pr{background:linear-gradient(135deg,#f6d27e,#d99c34);color:#17263a;border:0;font-weight:700}
+select,input,textarea{font:inherit;width:100%;background:var(--op);color:var(--tx);border:1px solid var(--ln);border-radius:10px;padding:10px}label{display:block;font-size:13px;color:var(--mu);margin:10px 0 4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bar{height:7px;background:var(--op);border-radius:8px;overflow:hidden;margin:12px 0 16px}.bar div{height:100%;width:0;background:#d99c34;transition:width .25s}
+.qt{font-size:20px;margin:6px 0 16px}.ops{display:grid;gap:10px}
+.op{display:flex;gap:12px;align-items:center;text-align:left;font:inherit;color:var(--tx);background:var(--op);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;cursor:pointer}.op:hover:not(:disabled){border-color:var(--gd)}.op:disabled{opacity:1;cursor:default}
+.lt{width:28px;height:28px;flex:0 0 28px;border-radius:8px;background:var(--ln);display:grid;place-items:center;font-weight:800}
+.op.ok{background:var(--ok);border-color:#19a66a}.op.no{background:var(--no);border-color:#e34d5b}
+.fb{margin-top:12px;padding:12px;border-radius:12px;border:1px solid var(--ln)}.fb.g{border-color:#19a66a}.fb.b{border-color:#e34d5b}
+.ring{width:120px;height:120px;border:8px solid #d8ad4e;border-radius:50%;display:grid;place-items:center;margin:14px auto;font-size:28px;font-weight:900}.res{text-align:center;padding:20px 0}
+summary{cursor:pointer;font-weight:700;color:var(--gd)}.ql{display:flex;gap:10px;justify-content:space-between;align-items:center;border:1px solid var(--ln);border-radius:12px;padding:10px;margin:8px 0}
+footer{text-align:center;color:var(--mu);font-size:12px;padding:20px}
+@media(max-width:560px){.two{grid-template-columns:1fr}.qt{font-size:18px}}
+</style></head><body><main>
+<div class="brand"><div class="logo">ગુ</div><div><h1>ગુજરાત પરીક્ષા તૈયારી</h1><p class="mu">Gujarat Competitive Exam Portal</p></div></div>
+<section class="hero"><h2>સ્પર્ધાત્મક પરીક્ષા માટે<br>સ્માર્ટ ઓનલાઈન ટેસ્ટ</h2><p>પોલીસ, PSI, GRD અને ST ભરતી માટે વિષયવાર MCQ પ્રેક્ટિસ, સમયબદ્ધ ટેસ્ટ અને તરત પરિણામ.</p><div class="st"><span><b id="tot">0</b>પ્રશ્નો</span><span><b>5</b>વિભાગ</span><span><b>24×7</b>પ્રેક્ટિસ</span><span id="mode"></span></div></section>
+<h3>પરીક્ષા વિભાગ પસંદ કરો</h3><div class="grid" id="eg"></div>
+<section id="cat" class="pn hd"><div class="row"><div><p class="mu">પસંદ કરેલ વિભાગ</p><h3 id="ct" style="margin:2px 0"></h3><div id="cs"></div></div><button class="b" onclick="$('cat').classList.add('hd')">✕ બંધ કરો</button></div>
+<div class="two"><div><label for="cnt">ટેસ્ટમાં પ્રશ્નો</label><select id="cnt"><option value="10">10 પ્રશ્નો</option><option value="25">25 પ્રશ્નો</option><option value="50">50 પ્રશ્નો</option><option value="100">100 પ્રશ્નો</option><option value="all">બધા ઉપલબ્ધ પ્રશ્નો</option></select></div><div><label for="sub">વિષય</label><select id="sub"></select></div></div>
+<p class="mu" id="cmsg"></p><button class="b pr" onclick="startQuiz()">ટેસ્ટ શરૂ કરો</button></section>
+<section id="qp" class="pn hd"><div id="quizv"><div class="row"><b id="qn"></b><span class="mu" id="tmr">⏱ 00:00</span><span class="mu" id="qc"></span></div><div class="bar"><div id="pb"></div></div><p class="mu" id="qs"></p><div class="qt" id="qt"></div><div class="ops" id="ops"></div><div id="fb" class="fb hd"></div><div class="row" style="margin-top:16px"><button class="b" onclick="quit()">ટેસ્ટ છોડો</button><button class="b pr" id="nx" onclick="nxt()" disabled>આગળનો પ્રશ્ન →</button></div></div><div id="resv" class="res hd"></div></section>
+<details class="pn"><summary>⚙️ એડમિન પેનલ</summary>
+<div id="lg"><p class="mu">પ્રશ્નો ઉમેરવા, ડિલીટ કરવા કે બેકઅપ લેવા એડમિન ઇમેઇલ અને પાસવર્ડથી લૉગિન કરો. ઉમેરેલા પ્રશ્નો બધા મુલાકાતીઓને દેખાશે.</p><label for="em">એડમિન ઇમેઇલ</label><input id="em" type="email" autocomplete="username"><label for="pin">પાસવર્ડ</label><input id="pin" type="password" autocomplete="current-password"><p class="mu" id="lm"></p><button class="b pr" onclick="login()">લૉગિન કરો</button></div>
+<div id="ad" class="hd"><div class="row"><span class="tag">એડમિન લૉગિન સક્રિય</span><button class="b" onclick="logout()">લૉગઆઉટ</button></div>
+<div class="two"><div><label for="ae">પરીક્ષા વિભાગ</label><select id="ae"></select></div><div><label for="as">વિષય</label><select id="as"></select></div></div>
+<label for="aq">પ્રશ્ન</label><textarea id="aq" rows="2"></textarea>
+<div class="two"><div><label for="a0">વિકલ્પ A</label><input id="a0"></div><div><label for="a1">વિકલ્પ B</label><input id="a1"></div><div><label for="a2">વિકલ્પ C</label><input id="a2"></div><div><label for="a3">વિકલ્પ D</label><input id="a3"></div></div>
+<div class="two"><div><label for="ac">સાચો વિકલ્પ</label><select id="ac"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></div><div><label for="ax">સમજૂતી (વૈકલ્પિક)</label><input id="ax"></div></div>
+<div class="row" style="justify-content:flex-start;margin-top:14px"><button class="b pr" onclick="addQ()">+ પ્રશ્ન ઉમેરો</button><button class="b" onclick="expo()">Export (JSON બતાવો)</button><button class="b" onclick="impo()">Import (JSON પેસ્ટ કર્યા પછી)</button><button class="b" onclick="reset()">ડેમો પ્રશ્નો રીસેટ</button></div>
+<label for="js">બેકઅપ JSON — Export પછી અહીંથી કૉપી કરો, અથવા કૉપી કરેલ JSON અહીં પેસ્ટ કરી Import દબાવો</label><textarea id="js" rows="4"></textarea>
+<p class="mu" id="am"></p><h3>પ્રશ્નબેંક મેનેજમેન્ટ (છેલ્લા 100 પ્રશ્નો)</h3><div id="al"></div></div></details>
+</main><footer>ગુજરાત પરીક્ષા તૈયારી • અભ્યાસ માટેનું પ્રેક્ટિસ પ્લેટફોર્મ</footer>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+// ===== અહીં તમારું Firebase કૉન્ફિગ પેસ્ટ કરો (Project settings > Your apps > Web app) =====
+const FB={apiKey:"AIzaSyAFaqx0pM3ZJ7z25JtgpYhCusom1_H-JKs",authDomain:"gujarat-exam-portal.firebaseapp.com",projectId:"gujarat-exam-portal",appId:"1:67272233909:web:4610584c47b7866b34bffc"};
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const E=[['police','પોલીસ કોન્સ્ટેબલ','🛡️','લોકરક્ષક / કોન્સ્ટેબલ ભરતી'],['psi','PSI','👮','પોલીસ સબ ઇન્સ્પેક્ટર'],['grd','GRD','🚨','ગ્રામ રક્ષક દળ'],['conductor','ST બસ કંડકટર','🎫','કંડકટર ભરતી'],['driver','ST બસ ડ્રાઈવર','🚌','ટ્રાફિક અને વાહન જ્ઞાન']];
+const SUB=['સામાન્ય જ્ઞાન','ગુજરાતી વ્યાકરણ','ગણિત','રીઝનિંગ','વિજ્ઞાન','ટેકનોલોજી','ઇતિહાસ','ભૂગોળ','બંધારણ','અર્થતંત્ર','સમાજશાસ્ત્ર','ટ્રાફિક નિયમો','વાહન ટેકનિકલ જ્ઞાન','વર્તમાન પ્રવાહો'];
+const S=[['police','બંધારણ','ભારતનું બંધારણ ક્યારે અમલમાં આવ્યું?',['15 ઓગસ્ટ 1947','26 જાન્યુઆરી 1950','26 નવેમ્બર 1949','2 ઓક્ટોબર 1950'],1,'બંધારણ 26 જાન્યુઆરી 1950થી અમલમાં આવ્યું.'],
+['police','ભૂગોળ','ગુજરાતની રાજધાની કઈ છે?',['અમદાવાદ','રાજકોટ','ગાંધીનગર','વડોદરા'],2,''],
+['police','ગણિત','200 નું 15% કેટલું થાય?',['20','25','30','35'],2,'200 × 15/100 = 30'],
+['psi','બંધારણ','મૂળભૂત અધિકારો બંધારણના કયા ભાગમાં છે?',['ભાગ 1','ભાગ 2','ભાગ 3','ભાગ 4'],2,''],
+['psi','રીઝનિંગ','શ્રેણી પૂર્ણ કરો: 2, 6, 12, 20, 30, ?',['36','40','42','44'],2,'અંતર 4, 6, 8, 10, 12 છે એટલે 42.'],
+['grd','સામાન્ય જ્ઞાન','ગુજરાતનું રાજ્ય પ્રાણી કયું છે?',['એશિયાઈ સિંહ','વાઘ','નીલગાય','દીપડો'],0,''],
+['grd','ગણિત','એક ડઝનમાં કેટલી વસ્તુઓ હોય?',['10','12','15','20'],1,''],
+['conductor','ટ્રાફિક નિયમો','લાલ ટ્રાફિક સિગ્નલનો અર્થ શું?',['ધીમે જવું','રોકાવું','ઝડપ વધારવી','જમણે વળવું'],1,''],
+['conductor','સામાન્ય જ્ઞાન','ગુજરાત રાજ્ય માર્ગ વાહન વ્યવહાર નિગમનું ટૂંકું નામ?',['GSRTC','GSEB','GIDC','GUVNL'],0,''],
+['driver','ટ્રાફિક નિયમો','ઝેબ્રા ક્રોસિંગ શેના માટે હોય છે?',['વાહન પાર્કિંગ','પદયાત્રીઓ રસ્તો ઓળંગે','બસ સ્ટોપ','ઓવરટેકિંગ'],1,''],
+['driver','વાહન ટેકનિકલ જ્ઞાન','એન્જિન ઓઇલનું મુખ્ય કાર્ય શું છે?',['બ્રેક લગાવવું','ઘર્ષણ ઘટાડવું','હોર્ન વગાડવો','લાઇટ ચાલુ કરવી'],1,'']];
+const PIN='2468';let bank=null,sel='police',Q=[],i=0,sc=0,done=false,sec=0,tm=null,adm=false,pend=null;
+try{bank=JSON.parse(localStorage.getItem('gujBank')||'null')}catch(e){}
+if(!Array.isArray(bank))bank=S.map((x,n)=>({id:n+1,exam:x[0],subject:x[1],q:x[2],opts:x[3],correct:x[4],explain:x[5]}));
+function save(){try{localStorage.setItem('gujBank',JSON.stringify(bank))}catch(e){}}
+const fmt=s=>'⏱ '+String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const name=id=>(E.find(e=>e[0]===id)||[0,id])[1];
+function draw(){$('eg').innerHTML=E.map(e=>`<button class="card" onclick="openCat('${e[0]}')"><i>${e[2]}</i><b>${e[1]}</b><span class="mu">${e[3]}</span><br><span class="tag">${bank.filter(q=>q.exam===e[0]).length} પ્રશ્નો</span></button>`).join('');$('tot').textContent=bank.length;mode();if(!draw.done){draw.done=1;$('ae').innerHTML=E.map(e=>`<option value="${e[0]}">${e[1]}</option>`).join('');$('as').innerHTML=SUB.map(s=>`<option>${s}</option>`).join('')}}
+function openCat(id){sel=id;const qs=bank.filter(q=>q.exam===id),sb=[...new Set(qs.map(q=>q.subject))];$('ct').textContent=name(id);$('cs').innerHTML=sb.map(s=>`<span class="tag">${esc(s)}</span>`).join('');$('sub').innerHTML='<option value="all">બધા વિષયો</option>'+sb.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('');$('cmsg').textContent=qs.length?'':'આ વિભાગમાં હજુ પ્રશ્નો નથી. એડમિન પેનલમાંથી ઉમેરો.';$('cat').classList.remove('hd');$('qp').classList.add('hd');$('cat').scrollIntoView({behavior:'smooth'})}
+function startQuiz(){const sb=$('sub').value,pool=bank.filter(q=>q.exam===sel&&(sb==='all'||q.subject===sb));if(!pool.length){$('cmsg').textContent='આ પસંદગીમાં પ્રશ્નો ઉપલબ્ધ નથી.';return}
+pool.sort(()=>Math.random()-.5);const n=$('cnt').value;Q=pool.slice(0,n==='all'?pool.length:+n);i=0;sc=0;sec=0;$('tmr').textContent=fmt(0);$('cat').classList.add('hd');$('qp').classList.remove('hd');$('quizv').classList.remove('hd');$('resv').classList.add('hd');clearInterval(tm);tm=setInterval(()=>{sec++;$('tmr').textContent=fmt(sec)},1000);show();$('qp').scrollIntoView({behavior:'smooth'})}
+function show(){done=false;const q=Q[i];$('qn').textContent=name(sel);$('qc').textContent='પ્રશ્ન '+(i+1)+' / '+Q.length;$('pb').style.width=(i/Q.length*100)+'%';$('qs').textContent='વિષય: '+q.subject;$('qt').textContent=q.q;const o=$('ops');o.innerHTML='';
+q.opts.forEach((t,k)=>{const b=document.createElement('button'),l=document.createElement('span'),s=document.createElement('span');b.className='op';l.className='lt';l.textContent='ABCD'[k];s.textContent=t;b.append(l,s);b.onclick=()=>pick(k,b);o.append(b)});
+$('fb').className='fb hd';$('nx').disabled=true;$('nx').textContent=i===Q.length-1?'પરિણામ જુઓ ✓':'આગળનો પ્રશ્ન →'}
+function pick(k,b){if(done)return;done=true;const q=Q[i],bs=[...$('ops').children];bs.forEach(x=>x.disabled=true);bs[q.correct].classList.add('ok');const r=k===q.correct;if(r)sc++;else b.classList.add('no');
+$('fb').textContent=(r?'✔ સાચો જવાબ! ':'✘ ખોટો જવાબ. સાચો જવાબ: '+q.opts[q.correct]+'. ')+(q.explain||'');$('fb').className='fb '+(r?'g':'b');$('nx').disabled=false}
+function nxt(){i++;if(i<Q.length){show();return}clearInterval(tm);$('quizv').classList.add('hd');const p=Math.round(sc/Q.length*100),r=$('resv');r.classList.remove('hd');
+r.innerHTML=`<div class="ring">${p}%</div><h2>${p>=70?'ખૂબ સરસ! 🎉':p>=40?'સારો પ્રયાસ! 👍':'વધુ પ્રેક્ટિસ કરો 💪'}</h2><p class="mu">સાચા જવાબ: ${sc} / ${Q.length} • ${fmt(sec)}</p><button class="b pr" onclick="startQuiz()">ફરી ટેસ્ટ આપો</button> <button class="b" onclick="quit()">હોમ પર જાઓ</button>`}
+function quit(){clearInterval(tm);$('qp').classList.add('hd');window.scrollTo({top:0,behavior:'smooth'})}
+function login(){const e=$('em').value.trim(),p=$('pin').value;
+if(!window.firebase||!firebase.apps.length){if(p===PIN){adm=true;$('lg').classList.add('hd');$('ad').classList.remove('hd');list()}else $('lm').textContent='Firebase સેટઅપ બાકી છે. ડેમો PIN ખોટો છે.';return}
+firebase.auth().signInWithEmailAndPassword(e,p).then(()=>{adm=true;CAN=true;$('lg').classList.add('hd');$('ad').classList.remove('hd');list()}).catch(()=>$('lm').textContent='ઇમેઇલ કે પાસવર્ડ ખોટો છે.')}
+function logout(){adm=false;if(window.firebase&&firebase.apps.length)firebase.auth().signOut();$('ad').classList.add('hd');$('lg').classList.remove('hd');$('pin').value=''}
+const msg=t=>$('am').textContent=t;
+let DB=null,shared=false,CAN=false;
+function mode(t){$('mode').textContent=t||(shared?'🌐 શેર્ડ પ્રશ્નબેંક':'📱 ફક્ત આ બ્રાઉઝરમાં')}
+(function(){try{if(!window.firebase||FB.apiKey.indexOf('PASTE')===0)return;firebase.initializeApp(FB);const db=firebase.firestore(),t=setTimeout(()=>mode('⚠️ શેર્ડ ડેટા હજી પહોંચ્યો નથી'),10000);
+db.collection('questions').onSnapshot(s=>{DB=db;shared=true;if(s.docs.length)bank=s.docs.map(d=>({...d.data(),id:d.id}));else if(!(s.metadata&&s.metadata.fromCache))bank=S.map((x,n)=>({id:n+1,exam:x[0],subject:x[1],q:x[2],opts:x[3],correct:x[4],explain:x[5]}));if(!(s.metadata&&s.metadata.fromCache))clearTimeout(t);draw();if(adm)list()},()=>{clearTimeout(t);mode('⚠️ શેર્ડ ડેટા ખૂલી શક્યો નહીં')})}catch(e){}})();
+function list(){const b=$('al');b.innerHTML='';if(!bank.length){b.textContent='હજુ કોઈ પ્રશ્ન નથી.';return}
+bank.slice(-100).reverse().forEach((q,n)=>{n=bank.length-n;const r=document.createElement('div'),d=document.createElement('div'),x=document.createElement('button');r.className='ql';d.style.flex='1';d.innerHTML=`<b>${n}. ${esc(q.q)}</b><div class="mu">${esc(name(q.exam))} • ${esc(q.subject)} • જવાબ: ${'ABCD'[q.correct]}</div>`;x.className='b';x.textContent=pend===q.id?'ખાતરી? ફરી દબાવો':'ડિલીટ';x.onclick=()=>del(q.id);r.append(d,x);b.append(r)})}
+function del(id){if(!adm)return;if(pend!==id){pend=id;list();return}pend=null;if(shared){DB.collection('questions').doc(String(id)).delete().then(()=>msg('પ્રશ્ન ડિલીટ થયો.')).catch(()=>msg('ડિલીટ થઈ શક્યો નહીં.'));return}bank=bank.filter(q=>q.id!==id);save();draw();list();msg('પ્રશ્ન ડિલીટ થયો.')}
+function addQ(){if(!adm)return;const q=$('aq').value.trim(),o=[0,1,2,3].map(n=>$('a'+n).value.trim());if(!q||o.some(x=>!x)){msg('પ્રશ્ન અને ચારેય વિકલ્પ ભરો.');return}
+const it={exam:$('ae').value,subject:$('as').value,q,opts:o,correct:+$('ac').value,explain:$('ax').value.trim()};if(shared){DB.collection('questions').doc(String(Date.now())).set(it).then(()=>msg('પ્રશ્ન ઉમેરાયો ✔ (બધા માટે)')).catch(()=>msg('પ્રશ્ન સચવાયો નહીં. તમે માલિક તરીકે લૉગિન છો?'));['aq','a0','a1','a2','a3','ax'].forEach(x=>$(x).value='');return}bank.push({id:Date.now(),...it});save();draw();list();['aq','a0','a1','a2','a3','ax'].forEach(x=>$(x).value='');msg('પ્રશ્ન ઉમેરાયો ✔ કુલ પ્રશ્નો: '+bank.length)}
+function expo(){$('js').value=JSON.stringify(bank);msg('JSON નીચે બતાવ્યો છે. તેને કૉપી કરી સાચવી રાખો.')}
+function impo(){try{const a=JSON.parse($('js').value);if(!Array.isArray(a))throw 0;const ok=a.filter(x=>x&&x.exam&&x.q&&Array.isArray(x.opts)&&x.opts.length===4&&x.correct>=0&&x.correct<4).map((x,n)=>({id:Date.now()+n,exam:x.exam,subject:x.subject||'સામાન્ય જ્ઞાન',q:String(x.q),opts:x.opts.map(String),correct:+x.correct,explain:x.explain||''}));if(!ok.length)throw 0;if(shared){const B=Date.now();(async()=>{try{for(let k=0;k<ok.length;k+=20)await Promise.all(ok.slice(k,k+20).map((x,n)=>DB.collection('questions').doc(String(B+k+n)).set({exam:x.exam,subject:x.subject,q:x.q,opts:x.opts,correct:x.correct,explain:x.explain})));msg(ok.length+' પ્રશ્નો ઉમેરાયા ✔')}catch(e){msg('Import અધૂરો રહ્યો.')}})();return}bank=ok;save();draw();list();msg(ok.length+' પ્રશ્નો Import થયા ✔')}catch(e){msg('JSON માન્ય નથી. Export કરેલ JSON જ પેસ્ટ કરો.')}}
+function reset(){if(shared){msg('શેર્ડ મોડમાં રીસેટ બંધ છે. પ્રશ્નો ડિલીટથી કાઢો.');return}if(pend!=='reset'){pend='reset';msg('ખાતરી હોય તો રીસેટ ફરી દબાવો. બધા ઉમેરેલા પ્રશ્નો જતા રહેશે.');return}pend=null;bank=S.map((x,n)=>({id:n+1,exam:x[0],subject:x[1],q:x[2],opts:x[3],correct:x[4],explain:x[5]}));save();draw();list();msg('ડેમો પ્રશ્નો પાછા આવ્યા.')}
+draw();
+</script></body></html>
