@@ -30,12 +30,14 @@ select,input,textarea{font:inherit;width:100%;background:var(--op);color:var(--t
 .fb{margin-top:12px;padding:12px;border-radius:12px;border:1px solid var(--ln)}.fb.g{border-color:#19a66a}.fb.b{border-color:#e34d5b}
 .ring{width:120px;height:120px;border:8px solid #d8ad4e;border-radius:50%;display:grid;place-items:center;margin:14px auto;font-size:28px;font-weight:900}.res{text-align:center;padding:20px 0}
 summary{cursor:pointer;font-weight:700;color:var(--gd)}.ql{display:flex;gap:10px;justify-content:space-between;align-items:center;border:1px solid var(--ln);border-radius:12px;padding:10px;margin:8px 0}
+a.rd{display:flex;gap:14px;align-items:center;color:inherit;text-decoration:none}a.rd>span:first-child{font-size:28px}a.rd>span:nth-child(2){flex:1}a.rd:hover{border-color:var(--gd)}
 footer{text-align:center;color:var(--mu);font-size:12px;padding:20px}
 @media(max-width:560px){.two{grid-template-columns:1fr}.qt{font-size:18px}}
 </style></head><body><main>
 <div class="brand"><div class="logo">ગુ</div><div><h1>ગુજરાત પરીક્ષા તૈયારી</h1><p class="mu">Gujarat Competitive Exam Portal</p></div></div>
 <section class="hero"><h2>સ્પર્ધાત્મક પરીક્ષા માટે<br>સ્માર્ટ ઓનલાઈન ટેસ્ટ</h2><p>પોલીસ, PSI, GRD અને ST ભરતી માટે વિષયવાર MCQ પ્રેક્ટિસ, સમયબદ્ધ ટેસ્ટ અને તરત પરિણામ.</p><div class="st"><span><b id="tot">0</b>પ્રશ્નો</span><span><b>5</b>વિભાગ</span><span><b>24×7</b>પ્રેક્ટિસ</span><span id="mode"></span></div></section>
 <h3>પરીક્ષા વિભાગ પસંદ કરો</h3><div class="grid" id="eg"></div>
+<a class="pn rd" href="/conductor_1000_gujarati_questions.html"><span>📘</span><span><b>કંડકટર પરીક્ષાના 1000 પ્રશ્નો વાંચો</b><br><span class="mu">જવાબ અને સમજૂતી સાથે આખી યાદી • વિષયવાર શોધ</span></span><span>→</span></a>
 <section id="cat" class="pn hd"><div class="row"><div><p class="mu">પસંદ કરેલ વિભાગ</p><h3 id="ct" style="margin:2px 0"></h3><div id="cs"></div></div><button class="b" onclick="$('cat').classList.add('hd')">✕ બંધ કરો</button></div>
 <div class="two"><div><label for="cnt">ટેસ્ટમાં પ્રશ્નો</label><select id="cnt"><option value="10">10 પ્રશ્નો</option><option value="25">25 પ્રશ્નો</option><option value="50">50 પ્રશ્નો</option><option value="100">100 પ્રશ્નો</option><option value="all">બધા ઉપલબ્ધ પ્રશ્નો</option></select></div><div><label for="sub">વિષય</label><select id="sub"></select></div></div>
 <p class="mu" id="cmsg"></p><button class="b pr" onclick="startQuiz()">ટેસ્ટ શરૂ કરો</button></section>
@@ -71,15 +73,17 @@ const S=[['police','બંધારણ','ભારતનું બંધાર�
 ['conductor','સામાન્ય જ્ઞાન','ગુજરાત રાજ્ય માર્ગ વાહન વ્યવહાર નિગમનું ટૂંકું નામ?',['GSRTC','GSEB','GIDC','GUVNL'],0,''],
 ['driver','ટ્રાફિક નિયમો','ઝેબ્રા ક્રોસિંગ શેના માટે હોય છે?',['વાહન પાર્કિંગ','પદયાત્રીઓ રસ્તો ઓળંગે','બસ સ્ટોપ','ઓવરટેકિંગ'],1,''],
 ['driver','વાહન ટેકનિકલ જ્ઞાન','એન્જિન ઓઇલનું મુખ્ય કાર્ય શું છે?',['બ્રેક લગાવવું','ઘર્ષણ ઘટાડવું','હોર્ન વગાડવો','લાઇટ ચાલુ કરવી'],1,'']];
-const PIN='2468';let bank=null,sel='police',Q=[],i=0,sc=0,done=false,sec=0,tm=null,adm=false,pend=null;
+const PIN='2468';let base=[],bank=null,sel='police',Q=[],i=0,sc=0,done=false,sec=0,tm=null,adm=false,pend=null;
 try{bank=JSON.parse(localStorage.getItem('gujBank')||'null')}catch(e){}
 if(!Array.isArray(bank))bank=S.map((x,n)=>({id:n+1,exam:x[0],subject:x[1],q:x[2],opts:x[3],correct:x[4],explain:x[5]}));
+// base = questions.json માંથી કાયમી પ્રશ્નો, bank = એડમિને ઉમેરેલા પ્રશ્નો. ક્વિઝ બંને વાપરે, ડુપ્લિકેટ વગર.
+function allQ(){const k=new Set(),r=[];for(const q of base.concat(bank)){const t=q.exam+'|'+String(q.q).trim();if(k.has(t))continue;k.add(t);r.push(q)}return r}
 function save(){try{localStorage.setItem('gujBank',JSON.stringify(bank))}catch(e){}}
 const fmt=s=>'⏱ '+String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
 const name=id=>(E.find(e=>e[0]===id)||[0,id])[1];
-function draw(){$('eg').innerHTML=E.map(e=>`<button class="card" onclick="openCat('${e[0]}')"><i>${e[2]}</i><b>${e[1]}</b><span class="mu">${e[3]}</span><br><span class="tag">${bank.filter(q=>q.exam===e[0]).length} પ્રશ્નો</span></button>`).join('');$('tot').textContent=bank.length;mode();if(!draw.done){draw.done=1;$('ae').innerHTML=E.map(e=>`<option value="${e[0]}">${e[1]}</option>`).join('');$('as').innerHTML=SUB.map(s=>`<option>${s}</option>`).join('')}}
-function openCat(id){sel=id;const qs=bank.filter(q=>q.exam===id),sb=[...new Set(qs.map(q=>q.subject))];$('ct').textContent=name(id);$('cs').innerHTML=sb.map(s=>`<span class="tag">${esc(s)}</span>`).join('');$('sub').innerHTML='<option value="all">બધા વિષયો</option>'+sb.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('');$('cmsg').textContent=qs.length?'':'આ વિભાગમાં હજુ પ્રશ્નો નથી. એડમિન પેનલમાંથી ઉમેરો.';$('cat').classList.remove('hd');$('qp').classList.add('hd');$('cat').scrollIntoView({behavior:'smooth'})}
-function startQuiz(){const sb=$('sub').value,pool=bank.filter(q=>q.exam===sel&&(sb==='all'||q.subject===sb));if(!pool.length){$('cmsg').textContent='આ પસંદગીમાં પ્રશ્નો ઉપલબ્ધ નથી.';return}
+function draw(){const A=allQ();$('eg').innerHTML=E.map(e=>`<button class="card" onclick="openCat('${e[0]}')"><i>${e[2]}</i><b>${e[1]}</b><span class="mu">${e[3]}</span><br><span class="tag">${A.filter(q=>q.exam===e[0]).length} પ્રશ્નો</span></button>`).join('');$('tot').textContent=A.length;mode();if(!draw.done){draw.done=1;$('ae').innerHTML=E.map(e=>`<option value="${e[0]}">${e[1]}</option>`).join('');$('as').innerHTML=SUB.map(s=>`<option>${s}</option>`).join('')}}
+function openCat(id){sel=id;const qs=allQ().filter(q=>q.exam===id),sb=[...new Set(qs.map(q=>q.subject))];$('ct').textContent=name(id);$('cs').innerHTML=sb.map(s=>`<span class="tag">${esc(s)}</span>`).join('');$('sub').innerHTML='<option value="all">બધા વિષયો</option>'+sb.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('');$('cmsg').textContent=qs.length?'':'આ વિભાગમાં હજુ પ્રશ્નો નથી. એડમિન પેનલમાંથી ઉમેરો.';$('cat').classList.remove('hd');$('qp').classList.add('hd');$('cat').scrollIntoView({behavior:'smooth'})}
+function startQuiz(){const sb=$('sub').value,pool=allQ().filter(q=>q.exam===sel&&(sb==='all'||q.subject===sb));if(!pool.length){$('cmsg').textContent='આ પસંદગીમાં પ્રશ્નો ઉપલબ્ધ નથી.';return}
 pool.sort(()=>Math.random()-.5);const n=$('cnt').value;Q=pool.slice(0,n==='all'?pool.length:+n);i=0;sc=0;sec=0;$('tmr').textContent=fmt(0);$('cat').classList.add('hd');$('qp').classList.remove('hd');$('quizv').classList.remove('hd');$('resv').classList.add('hd');clearInterval(tm);tm=setInterval(()=>{sec++;$('tmr').textContent=fmt(sec)},1000);show();$('qp').scrollIntoView({behavior:'smooth'})}
 function show(){done=false;const q=Q[i];$('qn').textContent=name(sel);$('qc').textContent='પ્રશ્ન '+(i+1)+' / '+Q.length;$('pb').style.width=(i/Q.length*100)+'%';$('qs').textContent='વિષય: '+q.subject;$('qt').textContent=q.q;const o=$('ops');o.innerHTML='';
 q.opts.forEach((t,k)=>{const b=document.createElement('button'),l=document.createElement('span'),s=document.createElement('span');b.className='op';l.className='lt';l.textContent='ABCD'[k];s.textContent=t;b.append(l,s);b.onclick=()=>pick(k,b);o.append(b)});
@@ -107,4 +111,5 @@ function expo(){$('js').value=JSON.stringify(bank);msg('JSON નીચે બત
 function impo(){try{const a=JSON.parse($('js').value);if(!Array.isArray(a))throw 0;const ok=a.filter(x=>x&&x.exam&&x.q&&Array.isArray(x.opts)&&x.opts.length===4&&x.correct>=0&&x.correct<4).map((x,n)=>({id:Date.now()+n,exam:x.exam,subject:x.subject||'સામાન્ય જ્ઞાન',q:String(x.q),opts:x.opts.map(String),correct:+x.correct,explain:x.explain||''}));if(!ok.length)throw 0;if(shared){const B=Date.now();(async()=>{try{for(let k=0;k<ok.length;k+=20)await Promise.all(ok.slice(k,k+20).map((x,n)=>DB.collection('questions').doc(String(B+k+n)).set({exam:x.exam,subject:x.subject,q:x.q,opts:x.opts,correct:x.correct,explain:x.explain})));msg(ok.length+' પ્રશ્નો ઉમેરાયા ✔')}catch(e){msg('Import અધૂરો રહ્યો.')}})();return}bank=ok;save();draw();list();msg(ok.length+' પ્રશ્નો Import થયા ✔')}catch(e){msg('JSON માન્ય નથી. Export કરેલ JSON જ પેસ્ટ કરો.')}}
 function reset(){if(shared){msg('શેર્ડ મોડમાં રીસેટ બંધ છે. પ્રશ્નો ડિલીટથી કાઢો.');return}if(pend!=='reset'){pend='reset';msg('ખાતરી હોય તો રીસેટ ફરી દબાવો. બધા ઉમેરેલા પ્રશ્નો જતા રહેશે.');return}pend=null;bank=S.map((x,n)=>({id:n+1,exam:x[0],subject:x[1],q:x[2],opts:x[3],correct:x[4],explain:x[5]}));save();draw();list();msg('ડેમો પ્રશ્નો પાછા આવ્યા.')}
 draw();
+fetch('/questions.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{if(Array.isArray(a)){base=a;draw()}}).catch(()=>{});
 </script></body></html>
